@@ -12,6 +12,7 @@
 //! crw search "rust web scraper"
 //! crw crawl example.com --depth 3
 //! crw map example.com
+//! crw diff before.md after.md
 //! crw serve --port 3000
 //! crw mcp
 //! crw browse
@@ -43,6 +44,7 @@ use teardown::{CmdError, finish, install_signal_teardown};
         crw search \"rust web scraper\" --json --fields title,url,snippet  # LLM-ready JSON\n  \
         crw crawl example.com --depth 3                                 # BFS crawl\n  \
         crw map example.com                                             # Discover URLs\n  \
+        crw diff before.md after.md --mode git                          # Local snapshot diff\n  \
         crw serve --port 3000                                           # Start REST API server\n  \
         crw mcp                                                         # Start MCP server\n  \
         crw browse                                                      # Start browser automation MCP\n  \
@@ -149,6 +151,9 @@ enum Commands {
     /// Discover URLs on a website via sitemap and crawling
     Map(commands::map::MapArgs),
 
+    /// Diff two saved snapshots locally (markdown or JSON)
+    Diff(commands::diff::DiffArgs),
+
     /// Start the REST API server (Firecrawl-compatible)
     Serve(commands::serve::ServeArgs),
 
@@ -207,6 +212,7 @@ async fn main() {
             install_signal_teardown();
             commands::map::run(args).await
         }
+        Some(Commands::Diff(args)) => commands::diff::run(args).await,
         Some(Commands::Serve(args)) => {
             commands::serve::run(args).await;
             Ok(())

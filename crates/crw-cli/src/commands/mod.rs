@@ -5,6 +5,7 @@
 pub mod bench;
 pub mod browse;
 pub mod crawl;
+pub mod diff;
 pub mod map;
 pub mod mcp;
 pub mod scrape;

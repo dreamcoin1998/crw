@@ -16,6 +16,8 @@ Standalone CLI tool for scraping URLs to markdown, JSON, HTML, or plain text —
 - **JS rendering** — optional CDP-based rendering for SPAs (via `--js` flag)
 - **Proxy support** — per-request HTTP, HTTPS, or SOCKS5 proxy
 - **File output** — write directly to a file with `-o`
+- **Local snapshot diff** — compare two saved markdown/JSON snapshots with the
+  same change-tracking engine as the API, offline
 
 ## Installation
 
@@ -76,6 +78,24 @@ crw https://example.com --xpath '//*[@id="content"]'
 ```bash
 crw https://example.com -o page.md
 crw https://example.com --format json -o page.json
+```
+
+### Local change-tracking diff
+
+`crw diff` runs the deterministic change-tracking engine used by
+`POST /v1/change-tracking/diff` — no server, no network, no LLM. Markdown is
+normalized first (CRLF, trailing whitespace, blank-line runs), so
+whitespace-only churn is not reported as a change.
+
+```bash
+# Markdown unified diff (gitDiff mode)
+crw diff yesterday.md today.md
+
+# Per-field diff of two structured extractions, keyed by JSON path
+crw diff old.json new.json --mode json
+
+# Machine-readable ChangeTrackingResult; --exit-code returns 1 when changed
+crw diff old.json new.json --mode json --json --exit-code
 ```
 
 ### Full page content (no main content extraction)

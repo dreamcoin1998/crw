@@ -246,6 +246,7 @@ The open-core engine gives self-hosters the building blocks:
 
 - **`changeTracking` scrape format** — add it to `/v1/scrape` `formats` with the diff `modes` and a `previous` snapshot you persist between checks. opencore is stateless: it returns the diff + the new snapshot for you to store.
 - **`POST /v1/change-tracking/diff`** — diff a page (or a batch) against a supplied `previous` snapshot. The workhorse for crawl-based monitoring. Deterministic and diff-only: it never calls an LLM.
+- **`crw diff` CLI** — the same engine locally, with no server: `crw diff before.md after.md` for a markdown unified diff, or `crw diff old.json new.json --mode json` for per-field changes. Add `--exit-code` to branch on change in a shell script.
 - **Optional LLM judge on scrape** — pass `goal` + `judgeEnabled` alongside the `changeTracking` format on `/v1/scrape` to have a changed page judged for meaningfulness with your own LLM key.
 
 Persist the snapshot yourself and drive the loop from your own cron or scheduler. The engine stores nothing.

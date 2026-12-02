@@ -818,6 +818,7 @@ dependencies = [
  "crw-browse",
  "crw-core",
  "crw-crawl",
+ "crw-diff",
  "crw-extract",
  "crw-renderer",
  "crw-search",

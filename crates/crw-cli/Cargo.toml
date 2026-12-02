@@ -35,6 +35,7 @@ cloak = ["crw-renderer/cloak", "crw-server?/cloak"]
 [dependencies]
 # Core crates
 crw-core = { workspace = true }
+crw-diff = { workspace = true }
 crw-renderer = { workspace = true, features = ["auto-browser", "cdp"] }
 crw-extract = { workspace = true }
 crw-crawl = { workspace = true }
